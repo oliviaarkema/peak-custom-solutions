@@ -20,7 +20,8 @@
   --steel-gray: #4B5563;
   --light-gray: #E5E7EB;
 
-  --accent-green: #679436;
+  --accent-green: #4A6B27;        /* WCAG AA: 4.5:1+ on white/light gray, and with white button text */
+  --accent-green-light: #93C562;  /* WCAG AA: 4.5:1+ on navy backgrounds */
 
   --heading-font: 'Oswald', sans-serif;
   --body-font: 'Inter', sans-serif;
@@ -274,8 +275,8 @@ section {
 
   background:
     linear-gradient(
-      rgba(0, 40, 104, 0.78),
-      rgba(0, 40, 104, 0.78)
+      rgba(0, 40, 104, 0.87),
+      rgba(0, 40, 104, 0.87)
     ),
     url('../images/Website John Deere 9620RX.webp');
 
@@ -990,8 +991,8 @@ transition: opacity 2.5s ease-in-out;}
 
   background:
     linear-gradient(
-      rgba(0, 40, 104, 0.72),
-      rgba(0, 40, 104, 0.72)
+      rgba(0, 40, 104, 0.87),
+      rgba(0, 40, 104, 0.87)
     );
 
   z-index: 1;
@@ -1118,7 +1119,7 @@ transition: opacity 2.5s ease-in-out;}
 
   border-color: var(--accent-green);
 
-  box-shadow: 0 0 0 3px rgba(103, 148, 54, 0.15);
+  box-shadow: 0 0 0 3px rgba(74, 107, 39, 0.25);
 }
 
 .form-group textarea {
@@ -1873,4 +1874,52 @@ transition: opacity 2.5s ease-in-out;}
   max-width: 100%;
   max-height: 100px;
   object-fit: contain;
+}
+
+
+/* =========================
+   WCAG 2.1 AA CONTRAST: GREEN ON DARK BACKGROUNDS
+   Navy sections, hero, footer and nav use the lighter accent green.
+========================= */
+
+.hero .eyebrow,
+.hero-content .eyebrow,
+.section-dark .eyebrow,
+.section-dark-image .eyebrow,
+.financing-strip .eyebrow {
+  color: var(--accent-green-light) !important;
+}
+
+/* White cards inside dark sections keep the darker green */
+.section-dark .card .eyebrow,
+.section-dark-image .card .eyebrow {
+  color: var(--accent-green) !important;
+}
+
+.nav-links a:hover,
+footer a:hover,
+.footer-links a:hover,
+.footer-contact a:hover,
+.footer-social a:hover {
+  color: var(--accent-green-light);
+}
+
+/* =========================
+   LEGAL PAGES (Terms, Privacy, Accessibility)
+   No hero image, so give the header a solid navy background
+   and push the content below it.
+========================= */
+
+.legal-page .site-header {
+  background: var(--primary-blue);
+}
+
+.legal-page .legal-section {
+  padding-top: 290px;
+}
+
+@media (max-width: 768px) {
+  .legal-page .legal-section {
+    padding-top: 270px;
+  }
 }
